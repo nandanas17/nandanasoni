@@ -1,0 +1,119 @@
+.hero {
+  position: relative;
+  min-height: calc(92vh - 4rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Warm radial gradient decorating top-right corner */
+.hero__bg-glow {
+  position: absolute;
+  top: -15%;
+  right: -8%;
+  width: 55vw;
+  height: 55vw;
+  max-width: 700px;
+  max-height: 700px;
+  background: radial-gradient(circle at 40% 40%, #f0c49a 0%, #e8915a 35%, transparent 70%);
+  opacity: 0.3;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  padding: var(--space-20) 0 var(--space-16);
+}
+
+/* Availability badge */
+.hero__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-8);
+  max-width: none;
+}
+
+.hero__status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #16a34a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+  flex-shrink: 0;
+}
+
+/* Main heading */
+.hero__heading {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
+/* Tagline */
+.hero__tagline {
+  font-size: clamp(var(--font-size-lg), 2.2vw, 1.375rem);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 52ch;
+  margin-bottom: var(--space-10);
+}
+
+/* CTA row */
+.hero__actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Scroll indicator */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, transparent, var(--color-text-subtle));
+  animation: scrollDrop 2.2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes scrollDrop {
+  0%   { opacity: 0; transform: scaleY(0); }
+  40%  { opacity: 1; transform: scaleY(1); }
+  80%  { opacity: 0; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+.hero__scroll-label {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 640px) {
+  .hero__actions { flex-direction: column; max-width: 220px; }
+  .hero__scroll-indicator { display: none; }
+}
